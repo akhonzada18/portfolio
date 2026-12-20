@@ -1,66 +1,74 @@
-// Small, dependency-free motion layer. Content never depends on this file:
-// without it (or with reduced motion) every element is already in its final state.
+// Motion layer. Content never depends on this file: without it, or with reduced motion,
+// every element is already in its finished state. The 3D globe lives in js/globe.js.
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  // 1. Reveal each section's one animation the first time it is on screen.
-  var targets = document.querySelectorAll('[data-motion]');
+  // 1. Reveal on first view; items that enter together are staggered.
+  var reveals = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && !reduce.matches) {
     var io = new IntersectionObserver(function (entries) {
+      var n = 0;
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = (n++ * 90) + 'ms';
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -18% 0px', threshold: 0.15 });
-    targets.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
   } else {
-    targets.forEach(function (el) { el.classList.add('is-in'); });
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  // 2. Header hides while scrolling down and returns on the way up.
+  // 2. Project motion graphics only play while on screen (CSS and the SVG's own animations).
+  var vizzes = document.querySelectorAll('[data-viz]');
+  function setPlaying(el, on) {
+    el.classList.toggle('is-playing', on && !reduce.matches);
+    el.querySelectorAll('svg').forEach(function (svg) {
+      if (!svg.pauseAnimations) return;
+      if (on && !reduce.matches) svg.unpauseAnimations(); else svg.pauseAnimations();
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { setPlaying(e.target, e.isIntersecting); });
+    }, { threshold: 0.2 });
+    vizzes.forEach(function (el) { setPlaying(el, false); vio.observe(el); });
+  }
+
+  // 3. Cards lean toward the pointer (desktop mouse only).
+  vizzes.forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      if (!fine.matches || reduce.matches) return;
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg) scale(1.015)';
+    });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+  });
+
+  // 4. Header: transparent over the hero, solid after it; hides on the way down.
   var header = document.querySelector('.site-header');
-  var lastY = window.scrollY;
-
-  // 3. Live streaming: the playhead follows the scroll through the section.
-  var playback = document.querySelector('[data-motion="playback"]');
-  var stages = playback ? playback.querySelectorAll('.stages li') : [];
-
-  function setPlayhead() {
-    if (!playback) return;
-    if (reduce.matches) {
-      playback.style.setProperty('--p', 1);
-      stages.forEach(function (li) { li.classList.add('is-on'); });
-      return;
-    }
-    var line = playback.querySelector('.playhead') || playback;
-    var top = line.getBoundingClientRect().top;
-    var vh = window.innerHeight;
-    // 0 when the playhead line enters at 90% of the viewport, 1 when it reaches 40%.
-    var p = (vh * 0.9 - top) / (vh * 0.5);
-    p = Math.min(1, Math.max(0, p));
-    playback.style.setProperty('--p', p.toFixed(3));
-    stages.forEach(function (li, i) { li.classList.toggle('is-on', p >= i / stages.length + 0.02 || p === 1); });
-  }
-
-  var ticking = false;
+  var hero = document.querySelector('.hero');
+  var lastY = window.scrollY, ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       var y = window.scrollY;
       if (header) {
-        var down = y > lastY && y > 160;
-        var focusInside = header.contains(document.activeElement);
-        header.classList.toggle('is-hidden', down && !focusInside);
+        header.classList.toggle('is-solid', y > 40);
+        var down = y > lastY && y > 400 && !header.contains(document.activeElement);
+        header.classList.toggle('is-hidden', down);
       }
+      if (hero && !reduce.matches && y < window.innerHeight * 1.2) hero.style.setProperty('--scroll', y.toFixed(0));
       lastY = y;
-      setPlayhead();
       ticking = false;
     });
   }
-
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', setPlayhead);
-  if (reduce.addEventListener) reduce.addEventListener('change', setPlayhead);
   if (header) header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
-  setPlayhead();
+  onScroll();
 })();

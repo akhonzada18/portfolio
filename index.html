@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
   <title>Ghulam Muhammad Akhonzada | Software Engineer, Backend &amp; Streaming</title>
   <meta name="description" content="Ghulam Muhammad Akhonzada, a software engineer from Islamabad, Pakistan. Backends, SaaS products, live video and the cloud under them. Open to remote roles.">
   <meta name="author" content="Ghulam Muhammad Akhonzada">
@@ -16,184 +16,186 @@
   <meta property="og:url" content="https://gms-portfolio-alpha.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/main.js"></script>
+  <script type="module" src="js/globe.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">Ghulam Muhammad Akhonzada</a>
-      <span class="header-role">Software engineer · Islamabad</span>
+      <a class="brand" href="#top" aria-label="GM, back to top">GM<span>.</span></a>
       <nav class="header-nav" aria-label="Main">
         <a href="#work">Work</a>
         <a href="#path">Path</a>
-        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="display hero-title">
-        <span class="hero-line"><span style="--i:0">I build the backends behind</span></span>
-        <span class="hero-line"><span style="--i:1">apps on every screen.</span></span>
-      </h1>
-      <div class="hero-foot grid">
-        <p class="hero-intro">A software engineer from Islamabad, Pakistan. For four years I've taken APIs, SaaS products, live video and the cloud under them from idea to production.</p>
-        <div class="hero-status">
-          <span class="status"><span class="live-dot" aria-hidden="true"></span>Open to remote roles, across time zones</span>
-          <a class="text-link" href="#contact">Start a conversation</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap rule-top-strong" id="work" aria-labelledby="iptv-title" data-motion="flow">
-      <div class="grid intro">
-        <div class="span-6">
-          <h2 id="iptv-title" class="display h2">One backend for every IPTV app</h2>
-          <p class="lede">Huge playlists, opened without the wait.</p>
-        </div>
-        <div class="intro-body">
-          <p>IPTV players on Android, Apple, Roku and the web share one backend that I built, including the parsing that makes large playlists feel instant.</p>
-          <p class="meta">Backend lead · Django · WebSockets · PostgreSQL · Redis · AWS S3</p>
-        </div>
-      </div>
-      <div class="flow" aria-hidden="true"><span class="flow-line"></span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i class="accent-dot" style="--i:3"></i></div>
-      <ol class="flow-steps">
-        <li style="--i:0">Any playlist</li>
-        <li style="--i:1">Parsed in batches</li>
-        <li style="--i:2">Sorted into Live TV, Movies, Series</li>
-        <li style="--i:3">Ready on every app</li>
-      </ol>
-    </section>
-
-    <section class="section wrap rule-top-strong" id="streaming" aria-labelledby="stream-title" data-motion="playback">
-      <div class="grid intro">
-        <h2 id="stream-title" class="display h2 span-6">Live streaming on every screen</h2>
-        <div class="intro-body">
-          <p>The backend behind live-streaming apps on the TV and in your pocket. I owned it end to end, from the moment a stream starts to the home screen people see first.</p>
-          <p class="meta">Main engineer for two years · Roku, Android, Apple TV</p>
-        </div>
-      </div>
-      <div class="playhead" aria-hidden="true"><span class="playhead-fill"></span><span class="playhead-dot"></span></div>
-      <ol class="stages">
-        <li><span class="stage-title">A stream starts</span><span>A live channel or recorded video comes in.</span></li>
-        <li><span class="stage-title">Every quality</span><span>Turned into ready-to-play streams in every available quality.</span></li>
-        <li><span class="stage-title">The home screen</span><span>Arranged by the content team from an admin panel, no app release needed.</span></li>
-        <li><span class="stage-title">For each viewer</span><span>Recommendations from what they actually watch, rebuilt every week.</span></li>
-      </ol>
-      <p class="fine">Django · MySQL · Redis · Task queues · Playwright · GitHub Actions</p>
-    </section>
-
-    <section class="section wrap feature rule-top-strong" aria-labelledby="vpn-title" data-motion="vpn">
-      <div>
-        <h2 id="vpn-title" class="display mega">Cloud VPN</h2>
-        <div class="grid feature-body">
-          <div class="feature-lead">
-            <p class="meta">Co-founder · SaaS, full-stack · built with partners · NestJS · TypeScript · WireGuard · Linux</p>
-            <p class="store-links"><a class="text-link" href="https://apps.apple.com/pk/app/cloudvpn-fast-secure/id6816738430" target="_blank" rel="noopener">App Store</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.tss.vpn&amp;hl=en" target="_blank" rel="noopener">Google Play</a></p>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="globe" data-globe aria-hidden="true"><div class="globe-fallback"></div></div>
+      <div class="wrap hero-inner">
+        <p class="hero-name" data-reveal>Ghulam Muhammad Akhonzada · Software engineer</p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span style="--i:0">I build the backends</span></span>
+          <span class="line"><span style="--i:1">behind apps on</span></span>
+          <span class="line"><span style="--i:2"><em>every screen.</em></span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="hero-intro">A software engineer from Islamabad, Pakistan. For four years I've taken APIs, SaaS products, live video and the cloud under them from idea to production.</p>
+          <div class="hero-actions">
+            <a class="pill" href="#work"><span>See the work</span></a>
+            <span class="status"><span class="live-dot" aria-hidden="true"></span>Open to remote roles, across time zones</span>
           </div>
-          <ul class="ruled-list">
-            <li>Every user gets secure WireGuard access, created and removed automatically.</li>
-            <li>Inactive connections are cleared on their own, so servers stay lean.</li>
-            <li>Servers across regions on Hetzner, Vultr and DigitalOcean, each picked for bandwidth cost: metered or unmetered.</li>
+        </div>
+      </div>
+      <p class="globe-caption wrap">Illustrative network: home in Islamabad, example cloud regions.</p>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><span>Django</span><span>TypeScript</span><span>NestJS</span><span>React</span><span>Next.js</span><span>PostgreSQL</span><span>Redis</span><span>HLS</span><span>FFmpeg</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>Hetzner</span><span>WireGuard</span><span>OpenAI</span>
+        <span>Python</span><span>Django</span><span>TypeScript</span><span>NestJS</span><span>React</span><span>Next.js</span><span>PostgreSQL</span><span>Redis</span><span>HLS</span><span>FFmpeg</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>Hetzner</span><span>WireGuard</span><span>OpenAI</span>
+      </div>
+    </div>
+
+    <section class="wrap work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title" data-reveal>Selected <em>work</em></h2>
+
+      <div class="cards">
+        <article class="card span-7" data-reveal>
+          <div class="viz viz-iptv" data-viz aria-hidden="true">
+            <div class="feed"><div class="feed-track">
+              <span class="row"><i class="tag live"></i><b style="--w:78%"></b></span><span class="row"><i class="tag mov"></i><b style="--w:62%"></b></span><span class="row"><i class="tag ser"></i><b style="--w:70%"></b></span><span class="row"><i class="tag live"></i><b style="--w:55%"></b></span><span class="row"><i class="tag ser"></i><b style="--w:82%"></b></span><span class="row"><i class="tag mov"></i><b style="--w:66%"></b></span><span class="row"><i class="tag live"></i><b style="--w:74%"></b></span><span class="row"><i class="tag mov"></i><b style="--w:58%"></b></span>
+              <span class="row"><i class="tag live"></i><b style="--w:78%"></b></span><span class="row"><i class="tag mov"></i><b style="--w:62%"></b></span><span class="row"><i class="tag ser"></i><b style="--w:70%"></b></span><span class="row"><i class="tag live"></i><b style="--w:55%"></b></span><span class="row"><i class="tag ser"></i><b style="--w:82%"></b></span><span class="row"><i class="tag mov"></i><b style="--w:66%"></b></span><span class="row"><i class="tag live"></i><b style="--w:74%"></b></span><span class="row"><i class="tag mov"></i><b style="--w:58%"></b></span>
+            </div></div>
+            <div class="shelf-cols">
+              <div class="shelf"><em>Live TV</em><span class="tile live" style="--d:0"></span><span class="tile live" style="--d:3"></span><span class="tile live" style="--d:6"></span></div>
+              <div class="shelf"><em>Movies</em><span class="tile mov" style="--d:1"></span><span class="tile mov" style="--d:4"></span><span class="tile mov" style="--d:7"></span></div>
+              <div class="shelf"><em>Series</em><span class="tile ser" style="--d:2"></span><span class="tile ser" style="--d:5"></span><span class="tile ser" style="--d:8"></span></div>
+            </div>
+          </div>
+          <div class="card-text">
+            <h3>One backend for every IPTV app</h3>
+            <p>Huge playlists, opened without the wait, on Android, Apple, Roku and the web.</p>
+            <p class="meta">Backend lead · Django · WebSockets · PostgreSQL · Redis</p>
+          </div>
+        </article>
+
+        <article class="card span-5" data-reveal>
+          <div class="viz viz-stream" data-viz aria-hidden="true">
+            <div class="screen">
+              <span class="live-badge"><i></i>Live</span>
+              <div class="ladder">
+                <span style="--w:100%;--d:0">1080p</span><span style="--w:76%;--d:1">720p</span><span style="--w:54%;--d:2">480p</span><span style="--w:36%;--d:3">360p</span>
+              </div>
+              <div class="progress"><i></i></div>
+            </div>
+          </div>
+          <div class="card-text">
+            <h3>Live streaming on every screen</h3>
+            <p>The backend behind live and on-demand video for TV and mobile apps.</p>
+            <p class="meta">Main engineer for two years · Roku, Android, Apple TV</p>
+          </div>
+        </article>
+
+        <article class="card span-5" data-reveal>
+          <div class="viz viz-vpn" data-viz aria-hidden="true">
+            <svg viewBox="0 0 400 260" class="vpn-svg">
+              <rect x="34" y="78" width="62" height="108" rx="14" class="dev"/>
+              <rect x="58" y="88" width="14" height="3" rx="1.5" class="dev-notch"/>
+              <g class="srv"><rect x="300" y="72" width="74" height="30" rx="8"/><rect x="300" y="114" width="74" height="30" rx="8"/><rect x="300" y="156" width="74" height="30" rx="8"/><circle cx="314" cy="87" r="3"/><circle cx="314" cy="129" r="3"/><circle cx="314" cy="171" r="3"/></g>
+              <path id="tunnel" d="M96 132 C 170 132, 230 129, 300 129" class="tunnel-shell"/>
+              <path d="M96 132 C 170 132, 230 129, 300 129" class="tunnel-flow"/>
+              <circle r="5" class="packet"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M96 132 C 170 132, 230 129, 300 129"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle r="5" class="packet"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M96 132 C 170 132, 230 129, 300 129"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.4s" begin="0.8s" repeatCount="indefinite"/></circle><circle r="5" class="packet"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M96 132 C 170 132, 230 129, 300 129"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></circle>
+              <g class="lock" transform="translate(186 104)"><rect x="0" y="16" width="28" height="22" rx="5"/><path d="M6 16 V10 a8 8 0 0 1 16 0 V16" fill="none"/></g>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h3>Cloud VPN</h3>
+            <p>Secure WireGuard access with servers across regions.</p>
+            <p class="meta">Co-founder · SaaS, full-stack · NestJS · TypeScript · WireGuard</p>
+            <p class="store-links"><a class="pill pill-sm" href="https://apps.apple.com/pk/app/cloudvpn-fast-secure/id6816738430" target="_blank" rel="noopener"><span>App Store</span></a><a class="pill pill-sm" href="https://play.google.com/store/apps/details?id=com.tss.vpn&amp;hl=en" target="_blank" rel="noopener"><span>Google Play</span></a></p>
+          </div>
+        </article>
+
+        <article class="card span-7" data-reveal>
+          <div class="viz viz-ra" data-viz aria-hidden="true">
+            <svg viewBox="0 0 520 300" class="ra-svg">
+              <g class="links">
+                <line x1="260" y1="150" x2="96" y2="74" style="--d:0"/><line x1="260" y1="150" x2="120" y2="226" style="--d:1"/><line x1="260" y1="150" x2="250" y2="40" style="--d:2"/><line x1="260" y1="150" x2="410" y2="62" style="--d:3"/><line x1="260" y1="150" x2="440" y2="176" style="--d:4"/><line x1="260" y1="150" x2="350" y2="256" style="--d:5"/><line x1="260" y1="150" x2="180" y2="150" style="--d:6"/>
+              </g>
+              <g class="docs">
+                <circle cx="96" cy="74" r="13" style="--d:0"/><circle cx="120" cy="226" r="13" style="--d:1"/><circle cx="250" cy="40" r="13" style="--d:2"/><circle cx="410" cy="62" r="13" class="top" style="--d:3"/><circle cx="440" cy="176" r="13" style="--d:4"/><circle cx="350" cy="256" r="13" style="--d:5"/><circle cx="180" cy="150" r="13" style="--d:6"/>
+              </g>
+              <circle cx="260" cy="150" r="30" class="practice"/>
+              <circle cx="260" cy="150" r="30" class="practice-ring"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h3>ReferralAlly</h3>
+            <p>Referral management and a physician network for US healthcare providers.</p>
+            <p class="meta">SaaS, full-stack</p>
+          </div>
+        </article>
+
+        <article class="card span-7" data-reveal>
+          <div class="viz viz-ads" data-viz aria-hidden="true">
+            <div class="app-grid">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="reticle"></span>
+            <span class="view" style="--d:0"></span><span class="view" style="--d:1"></span><span class="view" style="--d:2"></span>
+          </div>
+          <div class="card-text">
+            <h3>An ad platform built in-house</h3>
+            <p>Campaigns targeted across a family of mobile and TV apps, every view and click counted.</p>
+            <p class="meta">Primary engineer, backend and admin · Django · REST APIs · Redis</p>
+          </div>
+        </article>
+
+        <article class="card card-more span-5" data-reveal>
+          <h3>Also built</h3>
+          <ul>
+            <li><strong>Resilient streaming content.</strong> Strict timeouts, smart caching and background jobs that keep content fresh when an upstream source is flaky.</li>
+            <li><strong>Along the way.</strong> Backends for short-video, fitness, kids' content, music and search products, and a Roku TV app.</li>
           </ul>
-        </div>
+        </article>
       </div>
     </section>
 
-    <section class="section wrap rule-top-strong" id="referralally" aria-labelledby="ra-title" data-motion="flow">
-      <div class="grid intro">
-        <div class="span-6">
-          <h2 id="ra-title" class="display h2">ReferralAlly</h2>
-          <p class="lede">Referral management and a physician network for US healthcare providers.</p>
-        </div>
-        <div class="intro-body">
-          <p>It helps specialist practices find primary care physicians, build a network of referring physicians they call Allies, and track every patient referral from intake to appointment, with analytics and a task workflow for the outreach team.</p>
-          <p class="meta">SaaS, full-stack</p>
-        </div>
-      </div>
-      <div class="flow" aria-hidden="true"><span class="flow-line"></span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i class="accent-dot" style="--i:3"></i></div>
-      <ol class="flow-steps">
-        <li style="--i:0">Find physicians in the NPI registry</li>
-        <li style="--i:1">Add them as Allies</li>
-        <li style="--i:2">Track each referral to the appointment</li>
-        <li style="--i:3">See which Allies refer most</li>
-      </ol>
-      <dl class="features">
-        <div><dt>NPI registry lookup</dt><dd>Search the national NPI registry and add physicians as Allies in bulk.</dd></div>
-        <div><dt>Ally management</dt><dd>Physician profiles, practice details, engagement team and history.</dd></div>
-        <div><dt>Referral tracking</dt><dd>Status, appointments, contact attempts and source, with bulk updates.</dd></div>
-        <div><dt>Excel import</dt><dd>Upload existing referral lists from an EMR.</dd></div>
-        <div><dt>AI prioritized tasks</dt><dd>Outreach tasks ranked by AI, so the team works the right ones first.</dd></div>
-        <div><dt>Analytics dashboard</dt><dd>Referral trends, upcoming appointments and top referring Allies.</dd></div>
-        <div><dt>In-app and external chat</dt><dd>Messaging between the internal team and referring physicians.</dd></div>
-      </dl>
-    </section>
-
-    <section class="section wrap rule-top-strong" id="ads" aria-labelledby="ads-title" data-motion="flow">
-      <div class="grid intro">
-        <div class="span-6">
-          <h2 id="ads-title" class="display h2">An ad platform built in-house</h2>
-          <p class="lede">Ads across a family of mobile and TV apps.</p>
-        </div>
-        <div class="intro-body">
-          <p>Everything from setting up a campaign to counting every view and click, with dashboards that show what is working.</p>
-          <p class="meta">Primary engineer, backend and admin · Django · REST APIs · MySQL · Redis</p>
-        </div>
-      </div>
-      <div class="flow" aria-hidden="true"><span class="flow-line"></span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i class="accent-dot" style="--i:3"></i></div>
-      <ol class="flow-steps">
-        <li style="--i:0">A campaign</li>
-        <li style="--i:1">Targeted by place, language and audience</li>
-        <li style="--i:2">The right ad in the right app</li>
-        <li style="--i:3">Every view and click counted</li>
-      </ol>
-    </section>
-
-    <section class="section wrap rule-top-strong" aria-labelledby="more-title">
-      <h2 id="more-title" class="display h2 more-title">More I've built</h2>
-      <ul class="index-list">
-        <li class="grid"><span class="index-name">Resilient streaming content</span><span class="index-desc">Strict timeouts, smart caching and background jobs that keep content fresh when an upstream source is flaky.</span><span class="meta">Part of the live-streaming backend</span></li>
-        <li class="grid"><span class="index-name">Along the way</span><span class="index-desc">Backends for short-video, fitness, kids' content, music and search products, and a Roku TV app.</span><span class="meta">Backend, full-stack and apps</span></li>
-      </ul>
-    </section>
-
-    <section class="section wrap rule-top-strong" id="path" aria-labelledby="path-title">
-      <div class="grid">
-        <div class="about">
-          <h2 id="path-title" class="display h2">Curious first, then careful</h2>
+    <section class="wrap path" id="path" aria-labelledby="path-title">
+      <div class="path-grid">
+        <div class="about" data-reveal>
+          <h2 id="path-title" class="section-title">Curious first, <em>then careful.</em></h2>
           <p>I want to understand how the whole thing fits together before I touch any part of it. The work I enjoy most isn't flashy: a playlist that takes forever to open, a stream that stutters when everyone tunes in, a server bill growing faster than the users.</p>
           <p>I code in full agentic mode with Claude Code and Codex. I make the architecture calls, review every change and own the testing.</p>
-          <p class="fine tools">Python · Django · TypeScript · NestJS · React · Next.js · PostgreSQL · Redis · HLS · FFmpeg · Docker · GitHub Actions · AWS · Hetzner · WireGuard · OpenAI</p>
         </div>
-        <ol class="timeline" data-motion="timeline">
-          <li style="--i:0"><span class="meta">Education</span><span><span class="tl-title">BS Software Engineering</span><span class="tl-desc">COMSATS University Islamabad.</span></span></li>
-          <li style="--i:1"><span class="meta">2023</span><span><span class="tl-title">Freelance projects</span><span class="tl-desc">Building and shipping real work for clients.</span></span></li>
-          <li style="--i:2"><span class="meta">2024</span><span><span class="tl-title">Junior engineer, INVOTYX</span><span class="tl-desc">Backends for client projects in the services team.</span></span></li>
-          <li style="--i:3"><span class="meta">Promoted</span><span><span class="tl-title">Software Engineer</span><span class="tl-desc">Bigger systems, more ownership.</span></span></li>
-          <li style="--i:4"><span class="meta">Product team</span><span><span class="tl-title">Leading backend and streaming</span><span class="tl-desc">For apps on TV, mobile and web.</span></span></li>
-          <li style="--i:5"><span class="meta">Now</span><span><span class="tl-title">Architecting with AI</span><span class="tl-desc">AI agent pipelines and my own tools. I make the calls; the agents do the building.</span></span></li>
+        <ol class="timeline">
+          <li data-reveal><span class="when">Education</span><span><strong>BS Software Engineering</strong><span>COMSATS University Islamabad.</span></span></li>
+          <li data-reveal><span class="when">2023</span><span><strong>Freelance projects</strong><span>Building and shipping real work for clients.</span></span></li>
+          <li data-reveal><span class="when">2024</span><span><strong>Junior engineer, INVOTYX</strong><span>Backends for client projects in the services team.</span></span></li>
+          <li data-reveal><span class="when">Promoted</span><span><strong>Software Engineer</strong><span>Bigger systems, more ownership.</span></span></li>
+          <li data-reveal><span class="when">Product team</span><span><strong>Leading backend and streaming</strong><span>For apps on TV, mobile and web.</span></span></li>
+          <li data-reveal><span class="when">Now</span><span><strong>Architecting with AI</strong><span>AI agent pipelines and my own tools. I make the calls; the agents do the building.</span></span></li>
         </ol>
       </div>
     </section>
 
-    <section class="section wrap rule-top-strong contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="display contact-title">Let's build something that holds up.</h2>
-      <div class="grid contact-body">
-        <div class="contact-main">
-          <a class="email" href="mailto:ghulamakhonzada@gmail.com">ghulamakhonzada@gmail.com</a>
-          <p class="meta">Or start with the closest fit: <a class="text-link" href="mailto:ghulamakhonzada@gmail.com?subject=Backend%20role">backend</a>, <a class="text-link" href="mailto:ghulamakhonzada@gmail.com?subject=Streaming%20role">streaming</a> or <a class="text-link" href="mailto:ghulamakhonzada@gmail.com?subject=Full-stack%20role">full-stack</a>.</p>
-        </div>
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact-title" data-reveal>Let's build something that <em>holds up.</em></h2>
+      <div class="contact-row" data-reveal>
+        <a class="email" href="mailto:ghulamakhonzada@gmail.com">ghulamakhonzada@gmail.com</a>
         <ul class="contact-links">
-          <li><a class="text-link" href="https://linkedin.com/in/gm-akhonzada" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a class="text-link" href="https://github.com/akhonzada18" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a class="text-link" href="https://wa.me/923129908431" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a class="pill pill-sm" href="https://linkedin.com/in/gm-akhonzada" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a></li>
+          <li><a class="pill pill-sm" href="https://github.com/akhonzada18" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a></li>
+          <li><a class="pill pill-sm" href="https://wa.me/923129908431" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a></li>
         </ul>
       </div>
     </section>

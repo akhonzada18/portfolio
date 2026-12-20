@@ -1,6 +1,6 @@
-# GM. Portfolio, Editorial edition
+# GM. Portfolio, dark immersive edition
 
-A static personal portfolio: HTML, CSS and a small JavaScript file. No npm, framework or build step, and no CDN: the two typefaces (Fraunces and Inter) are self-hosted in `assets/fonts` under the SIL Open Font License.
+A static personal portfolio: HTML, CSS and JavaScript, no framework and no CDN. Fonts (Inter, Fraunces) are self-hosted in `assets/fonts` under the SIL Open Font License.
 
 ## Run locally
 
@@ -8,26 +8,37 @@ A static personal portfolio: HTML, CSS and a small JavaScript file. No npm, fram
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. (A local server is needed: the globe loads as an ES module.)
 
 ## Files
 
 ```
-index.html            all content, readable without JavaScript
-css/styles.css        layout, light and dark themes, motion
-js/main.js            reveals, hiding header, scroll-linked playhead
-assets/fonts/         Fraunces and Inter (woff2) with their licences
-assets/images/        favicon and social preview
+index.html          all content, readable without JavaScript
+css/styles.css      layout, project motion graphics, reveals
+js/main.js          reveals, header, card tilt, plays graphics only while on screen
+js/globe.js         the 3D network globe, bundled and minified (Three.js r187, MIT)
+src/globe.js        readable source of js/globe.js
+assets/fonts/       Inter and Fraunces with their licences
+assets/images/      favicon, social preview, grain texture
 ```
+
+## The globe
+
+`src/globe.js` draws a sphere of dots, glowing nodes and arcs with travelling pulses, all from Islamabad. The nodes are example cloud regions, not live data. It tilts toward the mouse, pauses when off screen or in a hidden tab, and shows one still frame with reduced motion. Without WebGL a dotted fallback circle shows instead.
+
+To change it, edit `src/globe.js`, then rebuild (needs Node once, no project setup):
+
+```sh
+npx -y -p esbuild -p three@0.187.0 esbuild src/globe.js --bundle --minify --format=esm --outfile=js/globe.js
+```
+
+If that resolves `three` incorrectly, run it in a scratch folder after `npm i three@0.187.0 esbuild`.
 
 ## Motion
 
-Each section has one animation that explains the work instead of a generic fade:
+- Hero: the headline rises line by line, the globe fades in and drifts as you scroll.
+- Tech marquee between the hero and the work.
+- Each project card has its own looping graphic: playlists sorting into shelves (IPTV), a quality ladder and live playhead (streaming), packets through an encrypted tunnel (Cloud VPN), a physician network forming (ReferralAlly), targeting across apps (ad platform).
+- Cards lean toward the mouse; graphics only run while visible.
 
-- Hero: the headline is unmasked line by line; the "open to remote roles" dot pulses twice.
-- IPTV, ad platform and ReferralAlly: the flow line draws and each step appears as it is reached.
-- Live streaming: the playhead follows the scroll and lights each stage.
-- Cloud VPN: the title settles into its weight; store links follow.
-- Path: the timeline steps in, one entry at a time.
-
-Rules: ease-out curves, transform and opacity only, every element visible by default, and with "reduce motion" turned on the page shows its finished state.
+With "reduce motion" turned on, every graphic shows its finished state and nothing loops.
