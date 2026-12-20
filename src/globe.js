@@ -159,23 +159,6 @@ function init() {
     })
     .catch(() => {});
 
-  // Label that follows the Islamabad marker
-  const label = document.createElement('span');
-  label.className = 'globe-label';
-  label.textContent = 'Islamabad';
-  container.appendChild(label);
-  const tmp = new Vector3(), toCam = new Vector3();
-  function placeLabel() {
-    homeMesh.getWorldPosition(tmp);
-    toCam.copy(camera.position).sub(tmp).normalize();
-    const facing = tmp.clone().normalize().dot(toCam);
-    tmp.project(camera);
-    const px = (tmp.x + 1) / 2 * container.clientWidth, py = (1 - tmp.y) / 2 * container.clientHeight;
-    const flip = container.getBoundingClientRect().left + px > document.documentElement.clientWidth - 130;
-    label.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)' + (flip ? ' translateX(calc(-100% - 32px))' : '');
-    label.style.opacity = facing > 0.25 ? '1' : '0';
-  }
-
   // Sizing
   function resize() {
     const w = container.clientWidth, h = container.clientHeight;
@@ -214,7 +197,6 @@ function init() {
     const s = 1 + 0.6 * ((Math.sin(t * 2.2) + 1) / 2);
     ring.scale.setScalar(s); ring.material.opacity = 0.32 - (s - 1) * 0.45;
     renderer.render(scene, camera);
-    placeLabel();
     requestAnimationFrame(frame);
   }
   function renderStill() {
@@ -224,7 +206,6 @@ function init() {
       renderStill.done = true;
     }
     renderer.render(scene, camera);
-    placeLabel();
   }
   function start() {
     if (running || reduce.matches) { renderStill(); return; }
