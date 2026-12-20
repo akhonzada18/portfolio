@@ -57,11 +57,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 /* Hero with globe */
 .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-top: 120px; }
-.globe { position: absolute; top: 47%; right: -4vw; width: min(62vw, 880px); aspect-ratio: 1; transform: translateY(calc(-50% + var(--scroll, 0) * 0.25px)) scale(calc(1 - var(--scroll, 0) * 0.0003)); z-index: 0; }
+.globe { position: absolute; top: 44%; right: -4vw; width: min(62vw, 880px); aspect-ratio: 1; transform: translateY(calc(-50% + var(--scroll, 0) * 0.25px)) scale(calc(1 - var(--scroll, 0) * 0.0003)); z-index: 0; }
 .globe canvas { width: 100% !important; height: 100% !important; display: block; }
 .globe::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 69, .16), rgba(80, 90, 255, .08) 60%, transparent 72%); filter: blur(30px); }
 .globe-fallback { position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2a2a31 0 1.2px, transparent 1.6px) 0 0 / 14px 14px; mask: radial-gradient(closest-side, #000 70%, transparent 100%); opacity: .7; }
 .globe.is-live .globe-fallback { display: none; }
+.globe-label { position: absolute; left: 0; top: 0; margin: -13px 0 0 16px; padding: 4px 11px 4px 10px; border-radius: 999px; background: rgba(11, 11, 12, .72); box-shadow: inset 0 0 0 1px rgba(255, 90, 69, .55); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity 300ms var(--out); }
 .hero-inner { position: relative; z-index: 1; width: 100%; padding-bottom: 48px; }
 .hero-name { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
 .hero-title { font-size: clamp(54px, 9.4vw, 148px); line-height: .92; letter-spacing: -.055em; font-weight: 750; }

@@ -24,7 +24,7 @@ assets/images/      favicon, social preview, grain texture
 
 ## The globe
 
-`src/globe.js` draws a sphere of dots, glowing nodes and arcs with travelling pulses, all from Islamabad. The nodes are example cloud regions, not live data. It tilts toward the mouse, pauses when off screen or in a hidden tab, and shows one still frame with reduced motion. Without WebGL a dotted fallback circle shows instead.
+`src/globe.js` draws the Earth as a sphere of dots with country borders (`assets/data/borders.json`, made from Natural Earth via world-atlas), a labelled Islamabad marker, and arcs with travelling pulses from Islamabad to cities on every continent. The connections are a picture of working worldwide, not a map of real servers. The globe keeps Islamabad facing the viewer, sways gently, tilts toward the mouse, pauses when off screen, and shows one still frame with reduced motion. Without WebGL a dotted fallback circle shows instead.
 
 To change it, edit `src/globe.js`, then rebuild (needs Node once, no project setup):
 

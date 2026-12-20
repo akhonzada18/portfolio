@@ -3,7 +3,7 @@
 import {
   Scene, PerspectiveCamera, WebGLRenderer, BufferGeometry, Float32BufferAttribute,
   Points, ShaderMaterial, Group, Vector3, QuadraticBezierCurve3, Line, LineBasicMaterial,
-  Mesh, SphereGeometry, MeshBasicMaterial, AdditiveBlending, Color, BufferAttribute
+  Mesh, LineSegments, SphereGeometry, MeshBasicMaterial, AdditiveBlending, Color, BufferAttribute
 } from 'three';
 
 const container = document.querySelector('[data-globe]');
@@ -37,10 +37,12 @@ function init() {
   container.appendChild(renderer.domElement);
   container.classList.add('is-live');
 
+  // outer sways and follows the cursor; globe is fixed so Islamabad faces the viewer
+  const outer = new Group();
+  scene.add(outer);
   const globe = new Group();
-  globe.rotation.z = 0.18;
-  globe.rotation.x = 0.42;
-  scene.add(globe);
+  globe.rotation.set(0.1, 3.62, 0);
+  outer.add(globe);
 
   // 1. A sphere of evenly spread dots (Fibonacci lattice); back dots fade out.
   const N = 5200;
@@ -66,7 +68,7 @@ function init() {
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
         vec3 n = normalize(normalMatrix * position);
         float facing = clamp(dot(n, vec3(0.0, 0.0, 1.0)), -1.0, 1.0);
-        vA = smoothstep(-0.2, 0.75, facing) * (0.7 + 0.3 * sin(uTime * 0.8 + seed * 6.283));
+        vA = 0.55 * smoothstep(-0.2, 0.75, facing) * (0.7 + 0.3 * sin(uTime * 0.8 + seed * 6.283));
         gl_PointSize = (1.9 + 1.6 * smoothstep(0.0, 1.0, facing)) * uPx;
         gl_Position = projectionMatrix * mv;
       }`,
@@ -95,7 +97,13 @@ function init() {
     { lat: 1.35, lng: 103.82 },  // Singapore
     { lat: 12.97, lng: 77.59 },  // Bangalore
     { lat: 35.68, lng: 139.69 }, // Tokyo
-    { lat: 25.2, lng: 55.27 }    // Dubai
+    { lat: 25.2, lng: 55.27 },   // Dubai
+    { lat: 37.77, lng: -122.42 },// San Francisco
+    { lat: -23.55, lng: -46.63 },// Sao Paulo
+    { lat: 6.52, lng: 3.38 },    // Lagos
+    { lat: -26.2, lng: 28.05 },  // Johannesburg
+    { lat: -33.87, lng: 151.21 },// Sydney
+    { lat: 55.75, lng: 37.62 }   // Moscow
   ];
   const nodeGeo = new SphereGeometry(0.016, 12, 12);
   const homeV = latLng(home.lat, home.lng, 1.005);
@@ -115,7 +123,7 @@ function init() {
 
   // 4. Arcs from home to every region, plus a few between regions, each with a travelling pulse.
   const pairs = regionV.map((v) => [homeV, v]);
-  [[0, 4], [3, 5], [6, 8], [1, 2], [7, 6]].forEach(([a, b]) => pairs.push([regionV[a], regionV[b]]));
+  [[0, 4], [3, 5], [6, 8], [1, 2], [7, 6], [4, 11], [10, 4], [12, 13], [6, 14], [10, 11]].forEach(([a, b]) => pairs.push([regionV[a], regionV[b]]));
   const arcs = [];
   const pulseGeo = new SphereGeometry(0.012, 10, 10);
   pairs.forEach(([a, b], i) => {
@@ -132,6 +140,41 @@ function init() {
     globe.add(pulse);
     arcs.push({ curve, pulse, speed: 0.12 + (i % 5) * 0.025, offset: (i * 0.137) % 1 });
   });
+
+  // Country borders (Natural Earth, 110m), drawn just above the dots
+  fetch(new URL('../assets/data/borders.json', import.meta.url))
+    .then((r) => r.json())
+    .then((lines) => {
+      const seg = [];
+      lines.forEach((l) => {
+        for (let i = 0; i + 3 < l.length; i += 2) {
+          const a = latLng(l[i + 1], l[i], 1.002), b = latLng(l[i + 3], l[i + 2], 1.002);
+          seg.push(a.x, a.y, a.z, b.x, b.y, b.z);
+        }
+      });
+      const g = new BufferGeometry();
+      g.setAttribute('position', new Float32BufferAttribute(seg, 3));
+      globe.add(new LineSegments(g, new LineBasicMaterial({ color: 0xd9d9e6, transparent: true, opacity: 0.5 })));
+      if (!running) renderer.render(scene, camera);
+    })
+    .catch(() => {});
+
+  // Label that follows the Islamabad marker
+  const label = document.createElement('span');
+  label.className = 'globe-label';
+  label.textContent = 'Islamabad';
+  container.appendChild(label);
+  const tmp = new Vector3(), toCam = new Vector3();
+  function placeLabel() {
+    homeMesh.getWorldPosition(tmp);
+    toCam.copy(camera.position).sub(tmp).normalize();
+    const facing = tmp.clone().normalize().dot(toCam);
+    tmp.project(camera);
+    const px = (tmp.x + 1) / 2 * container.clientWidth, py = (1 - tmp.y) / 2 * container.clientHeight;
+    const flip = container.getBoundingClientRect().left + px > document.documentElement.clientWidth - 130;
+    label.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)' + (flip ? ' translateX(calc(-100% - 32px))' : '');
+    label.style.opacity = facing > 0.25 ? '1' : '0';
+  }
 
   // Sizing
   function resize() {
@@ -160,9 +203,8 @@ function init() {
     if (!visible || document.hidden || reduce.matches) { running = false; renderStill(); return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05;
-    globe.rotation.y += dt * 0.09;
-    globe.rotation.x = 0.42 + cy;
-    globe.position.x = cx * 0.15;
+    outer.rotation.y = Math.sin(t * 0.12) * 0.55 + cx;
+    outer.rotation.x = cy;
     dotMat.uniforms.uTime.value = t;
     arcs.forEach((a) => {
       const p = (t * a.speed + a.offset) % 1;
@@ -172,21 +214,22 @@ function init() {
     const s = 1 + 0.6 * ((Math.sin(t * 2.2) + 1) / 2);
     ring.scale.setScalar(s); ring.material.opacity = 0.32 - (s - 1) * 0.45;
     renderer.render(scene, camera);
+    placeLabel();
     requestAnimationFrame(frame);
   }
   function renderStill() {
     // Reduced motion or paused: one composed frame with home facing the viewer.
     if (!renderStill.done) {
-      globe.rotation.y = 3.44; arcs.forEach((a) => { a.pulse.position.copy(a.curve.getPoint(0.55)); a.pulse.material.opacity = 0.9; });
+      outer.rotation.set(0, 0, 0); arcs.forEach((a) => { a.pulse.position.copy(a.curve.getPoint(0.55)); a.pulse.material.opacity = 0.9; });
       renderStill.done = true;
     }
     renderer.render(scene, camera);
+    placeLabel();
   }
   function start() {
     if (running || reduce.matches) { renderStill(); return; }
     running = true; last = performance.now(); requestAnimationFrame(frame);
   }
-  globe.rotation.y = 3.1; // starts just before Islamabad turns to face the viewer
   if (reduce.addEventListener) reduce.addEventListener('change', start);
   start();
 }
