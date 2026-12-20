@@ -159,12 +159,15 @@ function init() {
     })
     .catch(() => {});
 
+  let visible = true, running = false, last = performance.now(), t = 0;
+
   // Sizing
   function resize() {
     const w = container.clientWidth, h = container.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
+    if (!running) renderer.render(scene, camera); // keep the still frame after a resize
   }
   resize();
   new ResizeObserver(resize).observe(container);
@@ -178,7 +181,6 @@ function init() {
   }, { passive: true });
 
   // Run only while visible
-  let visible = true, running = false, last = performance.now(), t = 0;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(container);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
 
