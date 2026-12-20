@@ -25,12 +25,9 @@ assets/images/        favicon and social preview
 Each section has one animation that explains the work instead of a generic fade:
 
 - Hero: the headline is unmasked line by line; the "open to remote roles" dot pulses twice.
-- IPTV: playlist lines slide in, then the sorted shelves appear.
-- Checkpoints: batches fill up to the red resume point, pause, then continue.
-- Polling vs live: rapid ticks, then one line that draws with four events.
+- IPTV, ad platform and ReferralAlly: the flow line draws and each step appears as it is reached.
 - Live streaming: the playhead follows the scroll and lights each stage.
 - Cloud VPN: the title settles into its weight; store links follow.
-- ReferralAlly: the flow line draws and each step appears as it is reached.
 - Path: the timeline steps in, one entry at a time.
 
 Rules: ease-out curves, transform and opacity only, every element visible by default, and with "reduce motion" turned on the page shows its finished state.

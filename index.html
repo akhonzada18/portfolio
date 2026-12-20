@@ -50,83 +50,26 @@
           <a class="text-link" href="#contact">Start a conversation</a>
         </div>
       </div>
-      <ul class="statements" data-motion="statements">
-        <li style="--i:0">One backend, four platforms.</li>
-        <li style="--i:1">Live, on demand and on the TV.</li>
-        <li style="--i:2">Servers on five clouds that deploy themselves.</li>
-        <li style="--i:3">Agents write code. I own the architecture.</li>
-      </ul>
     </section>
 
-    <section class="section wrap" id="work" aria-labelledby="iptv-title">
+    <section class="section wrap rule-top-strong" id="work" aria-labelledby="iptv-title" data-motion="flow">
       <div class="grid intro">
-        <h2 id="iptv-title" class="display h2 span-6">One backend for every IPTV app</h2>
+        <div class="span-6">
+          <h2 id="iptv-title" class="display h2">One backend for every IPTV app</h2>
+          <p class="lede">Huge playlists, opened without the wait.</p>
+        </div>
         <div class="intro-body">
-          <p>IPTV players on Android, Apple, Roku and the web used to need their own server logic. I built the single backend they all share, and the part that makes it feel fast: opening huge playlists without making anyone wait.</p>
-          <p class="meta">Backend lead · Parsing, real-time updates, staff dashboard</p>
+          <p>IPTV players on Android, Apple, Roku and the web share one backend that I built, including the parsing that makes large playlists feel instant.</p>
+          <p class="meta">Backend lead · Django · WebSockets · PostgreSQL · Redis · AWS S3</p>
         </div>
       </div>
-
-      <figure class="sort grid rule-top" data-motion="sort" aria-label="Illustration: an unsorted playlist becomes sorted shelves">
-        <div class="sort-in">
-          <p class="meta">In: one huge, unsorted playlist</p>
-          <div class="m3u" aria-hidden="true">
-            <div style="--i:0">#EXTINF:-1 group-title="Movies",The Long Road</div>
-            <div style="--i:1">#EXTINF:-1 group-title="Live TV",City News 24</div>
-            <div style="--i:2">#EXTINF:-1 group-title="Series",Harbour S02E05</div>
-            <div style="--i:3">#EXTINF:-1 group-title="Live TV",Sports One HD</div>
-            <div style="--i:4">#EXTINF:-1 group-title="Movies",Northern Lights</div>
-            <div style="--i:5">#EXTINF:-1 group-title="Series",Harbour S02E06</div>
-            <div class="m3u-more" style="--i:6">… thousands more lines</div>
-          </div>
-        </div>
-        <div class="sort-out">
-          <p class="meta">Out: sorted, saved page by page</p>
-          <dl class="shelves">
-            <div style="--i:0"><dt>Live TV</dt><dd>City News 24, Sports One HD</dd></div>
-            <div style="--i:1"><dt>Movies</dt><dd>The Long Road, Northern Lights</dd></div>
-            <div style="--i:2"><dt>Series</dt><dd>Harbour, season 2</dd></div>
-          </dl>
-          <p class="meta page-one">Page one is browsable while the rest is still being parsed.</p>
-        </div>
-      </figure>
-      <p class="fine">Illustration of the parsing step, not real data. Django · WebSockets · PostgreSQL · Redis · AWS S3 · Docker</p>
-
-      <div class="grid detail" data-motion="batches">
-        <div class="detail-text">
-          <h3 class="display h3">A crash doesn't mean starting over</h3>
-          <p>Every parsing job saves checkpoints. If a server restarts halfway through, the job resumes from the last saved batch, not from line one.</p>
-        </div>
-        <div class="detail-art">
-          <div class="batches" aria-hidden="true">
-            <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i>
-            <i class="resume" style="--i:14"></i>
-            <i class="todo" style="--i:15"></i><i class="todo" style="--i:16"></i><i class="todo" style="--i:17"></i><i class="todo" style="--i:18"></i><i class="todo" style="--i:19"></i><i class="todo" style="--i:20"></i><i class="todo" style="--i:21"></i><i class="todo" style="--i:22"></i><i class="todo" style="--i:23"></i>
-          </div>
-          <div class="batch-labels meta"><span>Saved batches</span><span class="accent">Resumes here</span><span>Still to parse</span></div>
-        </div>
-      </div>
-
-      <div class="grid detail" data-motion="signal">
-        <div class="detail-text">
-          <h3 class="display h3">Progress arrives instead of being asked for</h3>
-          <p>Each device keeps one live connection. Progress updates and health checks come down the same line.</p>
-        </div>
-        <div class="detail-art signal">
-          <div>
-            <p class="meta">Before: every device keeps polling</p>
-            <div class="ticks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i></div>
-          </div>
-          <div>
-            <p class="meta">After: one connection, events when they happen</p>
-            <div class="wire" aria-hidden="true">
-              <span class="wire-line"></span>
-              <span class="event" style="--x:8%;--i:0"></span><span class="event" style="--x:38%;--i:1"></span><span class="event" style="--x:64%;--i:2"></span><span class="event" style="--x:90%;--i:3"></span>
-            </div>
-            <div class="wire-labels meta" aria-hidden="true"><span style="--x:8%">progress</span><span style="--x:38%">progress</span><span style="--x:64%">health ok</span><span style="--x:90%">done</span></div>
-          </div>
-        </div>
-      </div>
+      <div class="flow" aria-hidden="true"><span class="flow-line"></span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i class="accent-dot" style="--i:3"></i></div>
+      <ol class="flow-steps">
+        <li style="--i:0">Any playlist</li>
+        <li style="--i:1">Parsed in batches</li>
+        <li style="--i:2">Sorted into Live TV, Movies, Series</li>
+        <li style="--i:3">Ready on every app</li>
+      </ol>
     </section>
 
     <section class="section wrap rule-top-strong" id="streaming" aria-labelledby="stream-title" data-motion="playback">
@@ -152,7 +95,6 @@
         <h2 id="vpn-title" class="display mega">Cloud VPN</h2>
         <div class="grid feature-body">
           <div class="feature-lead">
-            <p class="lede">Our own SaaS product: a VPN service my partners and I built and run, from the app's API to the servers underneath.</p>
             <p class="meta">Co-founder · SaaS, full-stack · built with partners · NestJS · TypeScript · WireGuard · Linux</p>
             <p class="store-links"><a class="text-link" href="https://apps.apple.com/pk/app/cloudvpn-fast-secure/id6816738430" target="_blank" rel="noopener">App Store</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.tss.vpn&amp;hl=en" target="_blank" rel="noopener">Google Play</a></p>
           </div>
@@ -194,12 +136,31 @@
       </dl>
     </section>
 
+    <section class="section wrap rule-top-strong" id="ads" aria-labelledby="ads-title" data-motion="flow">
+      <div class="grid intro">
+        <div class="span-6">
+          <h2 id="ads-title" class="display h2">An ad platform built in-house</h2>
+          <p class="lede">Ads across a family of mobile and TV apps.</p>
+        </div>
+        <div class="intro-body">
+          <p>Everything from setting up a campaign to counting every view and click, with dashboards that show what is working.</p>
+          <p class="meta">Primary engineer, backend and admin · Django · REST APIs · MySQL · Redis</p>
+        </div>
+      </div>
+      <div class="flow" aria-hidden="true"><span class="flow-line"></span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i class="accent-dot" style="--i:3"></i></div>
+      <ol class="flow-steps">
+        <li style="--i:0">A campaign</li>
+        <li style="--i:1">Targeted by place, language and audience</li>
+        <li style="--i:2">The right ad in the right app</li>
+        <li style="--i:3">Every view and click counted</li>
+      </ol>
+    </section>
+
     <section class="section wrap rule-top-strong" aria-labelledby="more-title">
       <h2 id="more-title" class="display h2 more-title">More I've built</h2>
       <ul class="index-list">
-        <li class="grid"><span class="index-name">An ad platform built in-house</span><span class="index-desc">Campaigns targeted by country, city, language and audience; fast APIs that serve the right ad and count every view and click; QR-code campaigns.</span><span class="meta">Primary engineer, backend and admin</span></li>
         <li class="grid"><span class="index-name">Resilient streaming content</span><span class="index-desc">Strict timeouts, smart caching and background jobs that keep content fresh when an upstream source is flaky.</span><span class="meta">Part of the live-streaming backend</span></li>
-        <li class="grid"><span class="index-name">Along the way</span><span class="index-desc">Backends for short-video, fitness, kids' content, music and search products, a Roku TV app, an iOS app, and browser extensions I built because I needed them.</span><span class="meta">Backend, full-stack and apps</span></li>
+        <li class="grid"><span class="index-name">Along the way</span><span class="index-desc">Backends for short-video, fitness, kids' content, music and search products, and a Roku TV app.</span><span class="meta">Backend, full-stack and apps</span></li>
       </ul>
     </section>
 

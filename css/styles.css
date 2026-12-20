@@ -119,8 +119,6 @@ ul, ol { padding: 0; list-style: none; }
 .live-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
 .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; }
 .hero-status .text-link { font-size: 17px; align-self: flex-start; }
-.statements { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
-.statements li { font-family: var(--serif); font-weight: 300; font-size: 24px; line-height: 1.25; padding: 24px 28px 28px 0; border-bottom: 1px solid var(--rule); }
 
 /* Sections */
 .section { padding-top: 160px; padding-bottom: 120px; }
@@ -131,40 +129,6 @@ ul, ol { padding: 0; list-style: none; }
 .intro-body { grid-column: 8 / 13; display: flex; flex-direction: column; gap: 18px; color: var(--ink-2); }
 .intro-body .meta { color: var(--muted); }
 .rule-top { border-top: 1px solid var(--ink); padding-top: 28px; }
-
-/* IPTV: playlist in, shelves out */
-.sort { margin-top: 96px; }
-.sort-in { grid-column: 1 / 7; }
-.sort-out { grid-column: 8 / 13; }
-.sort .meta { margin-bottom: 20px; }
-.m3u { font-family: var(--mono); font-size: 13px; line-height: 2.1; color: var(--ink-2); overflow-x: auto; }
-.m3u div { white-space: nowrap; }
-.m3u .m3u-more { color: var(--faint); }
-.shelves > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.shelves dt { font-family: var(--serif); font-size: 20px; }
-.shelves dd { color: var(--ink-2); }
-.sort .page-one { margin: 16px 0 0; }
-
-.detail { margin-top: 120px; align-items: end; row-gap: 32px; }
-.detail-text { grid-column: 1 / 5; }
-.detail-text p { margin-top: 16px; color: var(--ink-2); }
-.detail-art { grid-column: 6 / 13; }
-
-.batches { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 4px; align-items: end; height: 64px; }
-.batches i { display: block; height: 40px; background: var(--ink); transform-origin: bottom; }
-.batches .resume { height: 64px; background: var(--accent); }
-.batches .todo { background: var(--quiet); }
-.batch-labels { display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; }
-
-.signal { display: flex; flex-direction: column; gap: 36px; }
-.signal .meta { font-size: 14px; margin-bottom: 14px; }
-.ticks { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 6px; height: 22px; }
-.ticks i { display: block; border-left: 1px solid var(--faint); transform-origin: bottom; }
-.wire { position: relative; height: 22px; }
-.wire-line { position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px solid var(--ink); transform-origin: left; }
-.event { position: absolute; left: var(--x); bottom: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
-.wire-labels { position: relative; height: 24px; margin-top: 8px; font-size: 13px; }
-.wire-labels span { position: absolute; left: var(--x); white-space: nowrap; transform: translateX(-30%); }
 
 /* Live streaming: scroll-linked playhead */
 .playhead { position: relative; height: 1px; margin-top: 96px; background: var(--rule); }
@@ -252,25 +216,11 @@ ul, ol { padding: 0; list-style: none; }
   @media (max-width: 760px) { .hero-line > span { animation-name: fade-in; animation-duration: 700ms; } }
 
   /* Hidden starting states apply only once JS is running */
-  .js [data-motion] li, .js .m3u div, .js .shelves > div, .js .page-one { transition: opacity 600ms var(--out), transform 600ms var(--out); }
+  .js [data-motion] li { transition: opacity 600ms var(--out), transform 600ms var(--out); }
 
-  .js [data-motion="statements"] li { opacity: 0; transform: translateY(12px); transition-delay: calc(var(--i) * 80ms); }
-  .js [data-motion="statements"].is-in li { opacity: 1; transform: none; }
 
-  .js [data-motion="sort"] .m3u div { opacity: 0; transform: translateX(-16px); transition-delay: calc(var(--i) * 60ms); }
-  .js [data-motion="sort"] .shelves > div { opacity: 0; transform: translateX(-24px); transition-delay: calc(520ms + var(--i) * 120ms); }
-  .js [data-motion="sort"] .page-one { opacity: 0; transition-delay: 1000ms; }
-  .js [data-motion="sort"].is-in :is(.m3u div, .shelves > div, .page-one) { opacity: 1; transform: none; }
 
-  .js [data-motion="batches"] .batches i { transform: scaleY(0); transition: transform 420ms var(--out); transition-delay: calc(var(--i) * 35ms); }
-  .js [data-motion="batches"] .batches .resume { transition-delay: 760ms; transition-duration: 520ms; }
-  .js [data-motion="batches"] .batches .todo { transition-delay: calc(1300ms + (var(--i) - 15) * 35ms); }
-  .js [data-motion="batches"].is-in .batches i { transform: none; }
 
-  .js [data-motion="signal"] .ticks i { transform: scaleY(0); transition: transform 240ms var(--out); transition-delay: calc(var(--i) * 18ms); }
-  .js [data-motion="signal"] .wire-line { transform: scaleX(0); transition: transform 1400ms var(--out) 400ms; }
-  .js [data-motion="signal"] .event { transform: scale(0); transition: transform 360ms var(--out); transition-delay: calc(600ms + var(--i) * 320ms); }
-  .js [data-motion="signal"].is-in :is(.ticks i, .wire-line, .event) { transform: none; }
 
   .js [data-motion="playback"] .stages li { opacity: .45; }
   .js [data-motion="playback"] .stages li.is-on { opacity: 1; }
@@ -293,7 +243,7 @@ ul, ol { padding: 0; list-style: none; }
 /* ===== Small screens ===== */
 @media (max-width: 1000px) {
   :root { --pad: 40px; }
-  .statements, .stages, .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+  .stages, .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
   .features { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -303,22 +253,15 @@ ul, ol { padding: 0; list-style: none; }
   .header-role, .header-nav a:not(:last-child) { display: none; }
   .hero { padding-top: 72px; }
   .hero-foot { margin-top: 36px; padding-bottom: 72px; row-gap: 28px; }
-  .statements, .stages, .flow-steps { grid-template-columns: minmax(0, 1fr); }
-  .statements li { padding-right: 0; font-size: 22px; }
-  .section, .rule-top-strong { padding-top: 80px; padding-bottom: 72px; }
-  .sort, .playhead, .flow { margin-top: 56px; }
-  .sort-out { margin-top: 36px; }
-  .detail { margin-top: 72px; }
+  .stages, .flow-steps { grid-template-columns: minmax(0, 1fr); }
+    .section, .rule-top-strong { padding-top: 80px; padding-bottom: 72px; }
+  .playhead, .flow { margin-top: 56px; }
   .h3 { font-size: 28px; }
-  .shelves > div, .features > div, .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .features > div, .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .flow-steps { margin-top: 20px; row-gap: 14px; }
   .flow-steps li { font-size: 20px; }
   .flow i { left: calc(var(--i) * 32%); }
-  .ticks { grid-template-columns: repeat(24, minmax(0, 1fr)); }
-  .ticks i:nth-child(n+25) { display: none; }
-  .wire-labels span { font-size: 12px; }
   .mega { font-size: 21vw; }
-  .m3u { font-size: 11px; }
   .hero-line, .hero-line > span { display: inline; }
   .feature-body { margin-top: 40px; }
   .contact-body { margin-top: 48px; }
